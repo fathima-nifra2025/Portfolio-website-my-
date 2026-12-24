@@ -1,0 +1,52 @@
+:root {
+  /* Core Deep Black / Dark Background Surfaces */
+  --bg-primary: #0b090d;
+  --bg-secondary: #130f16;
+  --bg-tertiary: #1c151f;
+  --bg-card: rgba(24, 18, 24, 0.8);
+  --bg-card-hover: rgba(34, 24, 32, 0.94);
+  --bg-nav: rgba(11, 9, 13, 0.88);
+
+  /* Typography — White & Light Pink */
+  --text-primary: #ffffff;
+  --text-secondary: #f3dbe2;
+  --text-muted: #d4b4be;
+  --text-dim: #9e7d88;
+
+  /* Dark Maroon, Dusty Pink & Soft Rose Palette */
+  --accent-maroon: #5b2333;
+  --accent-maroon-light: #7c3247;
+  --accent-dusty: #c08091;
+  --accent-rose: #e8b4c0;
+  --accent-gradient: linear-gradient(135deg, #c08091 0%, #e8b4c0 55%, #f6dce3 100%);
+  --accent-primary-gradient: linear-gradient(135deg, #5b2333 0%, #7c3247 60%, #9b4860 100%);
+  --accent-gradient-subtle: linear-gradient(
+    135deg,
+    rgba(91, 35, 51, 0.36) 0%,
+    rgba(192, 128, 145, 0.18) 100%
+  );
+
+  /* Borders & Shadows */
+  --border-subtle: rgba(232, 180, 192, 0.14);
+  --border-accent: rgba(192, 128, 145, 0.52);
+  --shadow-card: 0 18px 45px -18px rgba(0, 0, 0, 0.82);
+  --shadow-glow: 0 0 36px rgba(192, 128, 145, 0.28);
+  --shadow-glow-strong: 0 10px 30px -6px rgba(91, 35, 51, 0.65);
+
+  /* Fonts */
+  --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Spacing & Radii */
+  --container-max: 1180px;
+  --nav-height: 76px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-full: 9999px;
+
+  /* Motion */
+  --transition-fast: 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-base: 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
