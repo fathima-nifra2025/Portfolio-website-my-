@@ -153,7 +153,9 @@ function CarouselCard({
 
   const isOffstage = Math.abs(offset) > 1 || (isMobile && !isCenter);
   const canPreviewMedia = isEvent || Boolean(cert.image);
-  const canShowCertificateBtn = isEvent || Boolean(cert.image) || Boolean(cert.pdfUrl);
+  const hasOriginalCertificate =
+    cert.certificateAvailable !== false && Boolean(cert.image || cert.pdfUrl);
+  const canShowCertificateBtn = hasOriginalCertificate;
 
   return (
     <motion.article
@@ -482,15 +484,21 @@ export function AwardModal({ modalState, onSwitchMode, onClose }) {
             ) : null}
 
             <div className="certificate-modal-actions">
+              {hasOriginalCertificate ? (
+                <button
+                  type="button"
+                  className="btn-primary"
+                  onClick={() => onSwitchMode('certificate')}
+                >
+                  <FileCheck2 size={16} />
+                  <span>View Certificate</span>
+                </button>
+              ) : null}
               <button
                 type="button"
-                className="btn-primary"
-                onClick={() => onSwitchMode('certificate')}
+                className={hasOriginalCertificate ? 'btn-secondary' : 'btn-primary'}
+                onClick={onClose}
               >
-                <FileCheck2 size={16} />
-                <span>View Certificate</span>
-              </button>
-              <button type="button" className="btn-secondary" onClick={onClose}>
                 <span>Close Details</span>
               </button>
             </div>

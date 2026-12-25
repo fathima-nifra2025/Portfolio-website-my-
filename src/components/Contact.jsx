@@ -195,17 +195,19 @@ export function Contact() {
                 </button>
               </div>
 
-              <div className="contact-method-row">
-                <div className="contact-method-left">
-                  <div className="contact-method-icon" aria-hidden="true">
-                    <MapPin size={19} />
-                  </div>
-                  <div>
-                    <span className="contact-method-label">Location &amp; Availability</span>
-                    <span className="contact-method-value">{profile.location}</span>
+              {profile.location ? (
+                <div className="contact-method-row">
+                  <div className="contact-method-left">
+                    <div className="contact-method-icon" aria-hidden="true">
+                      <MapPin size={19} />
+                    </div>
+                    <div>
+                      <span className="contact-method-label">Location &amp; Availability</span>
+                      <span className="contact-method-value">{profile.location}</span>
+                    </div>
                   </div>
                 </div>
-              </div>
+              ) : null}
             </div>
 
             <div className="social-row">

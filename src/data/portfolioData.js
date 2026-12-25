@@ -1,4 +1,6 @@
 import profilePhoto from '../assets/profile.jpg';
+import icstAboutLogo from '../assets/logos/icst-university-park-logo.png';
+import sltcAboutLogo from '../assets/logos/sltc-research-university-logo.png';
 import icstUniversityParkLogo from '../assets/certificates/icst-university-park-logo.png';
 import lowCodeHackathonIllustration from '../assets/certificates/low-code-hackathon-illustration.jpg';
 import cyberSecurityCertificate from '../assets/certificates/cyber-security-beginner-course.jpg';
@@ -25,13 +27,13 @@ export const portfolioData = {
       'Data Scientist',
     ],
     heroIntro:
-      'I am an Information Technology undergraduate passionate about Software Engineering, Full-Stack Development, Mobile App Development, and Data Science—focused on building clean, practical software that solves real-world problems.',
+      "I am a passionate Software Developer driven by solving real-world problems through technology. I enjoy building innovative software solutions, exploring emerging technologies, and transforming creative ideas into practical applications. My goal is to develop intelligent, scalable, and future-ready solutions that create meaningful impact and shape tomorrow's digital world.",
+    heroTagline: 'Think creatively. Build intelligently. Innovate continuously.',
     availability: 'Open to Software Engineering Internships & Remote Roles',
     photo: profilePhoto,
     photoAlt: 'Portrait photograph of M.T.F NIFRA',
-    cvUrl: '/MTF_Nifra_CV.pdf',
-    cvFileName: 'MTF_Nifra_CV.pdf',
-    location: 'Sri Lanka · Open to Remote & International Opportunities',
+    cvUrl: '/Fathima_Nifra_CV.pdf',
+    cvFileName: 'Fathima_Nifra_CV.pdf',
     email: 'mtfnifra@gmail.com',
     githubUrl: 'https://github.com/fathima-nifra2025',
     linkedinUrl: 'https://www.linkedin.com/in/fathima-nifra-6a92a8319/',
@@ -54,6 +56,26 @@ export const portfolioData = {
       'I am pursuing a Bachelor of Applied Information Technology (BAIT) at ICST University Park, affiliated with SLTC Research University. Throughout my undergraduate journey, I have focused on turning core academic concepts into working web, mobile, and database-backed software applications.',
       'I am deeply interested in building practical software applications, solving real-world problems, and continuously improving my technical skills across Software Engineering, Full-Stack Web Development, Mobile App Development, and foundational Data Science.',
     ],
+    universityDegree: {
+      heading: 'University & Degree',
+      degree: 'Bachelor of Applied Information Technology (BAIT)',
+      institutions: [
+        {
+          id: 'icst-university-park',
+          name: 'ICST University Park',
+          label: 'ICST University Park',
+          logo: icstAboutLogo,
+          logoAlt: 'Official logo of ICST University Park',
+        },
+        {
+          id: 'sltc-research-university',
+          name: 'SLTC Research University',
+          label: 'Affiliated with SLTC Research University',
+          logo: sltcAboutLogo,
+          logoAlt: 'Official logo of SLTC Research University',
+        },
+      ],
+    },
     focusAreas: [
       {
         title: 'Academic Background',

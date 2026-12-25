@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, Download } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, FileDown, Mail } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
 import { SocialLinks } from './SocialLinks';
 
@@ -94,6 +94,21 @@ function useTypewriter(words = EMPTY_WORDS, options = {}) {
   return { text: currentWord.slice(0, charCount), isTyping };
 }
 
+const HERO_TAGLINE_HIGHLIGHT_PATTERN = /(creatively|intelligently|continuously)/gi;
+
+function renderHighlightedHeroTagline(text) {
+  const parts = String(text || '').split(HERO_TAGLINE_HIGHLIGHT_PATTERN);
+  return parts.map((part, idx) =>
+    idx % 2 === 1 ? (
+      <span key={idx} className="hero-tagline-highlight">
+        {part}
+      </span>
+    ) : (
+      part
+    )
+  );
+}
+
 export function Hero({ onNavigate }) {
   const { profile } = portfolioData;
   const fullHeroName = profile.heroName || profile.name;
@@ -163,20 +178,44 @@ export function Hero({ onNavigate }) {
             {profile.heroIntro}
           </motion.p>
 
+          {profile.heroTagline ? (
+            <motion.p
+              className="hero-tagline"
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.39, duration: 0.55 }}
+            >
+              {renderHighlightedHeroTagline(profile.heroTagline)}
+            </motion.p>
+          ) : null}
+
           <motion.div
             className="hero-actions"
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.42, duration: 0.55 }}
           >
-            <a
+            <motion.a
               href={profile.cvUrl}
               download={profile.cvFileName}
-              className="btn-primary"
+              type="application/pdf"
+              className="btn-primary hero-cv-btn"
+              whileHover={{ y: -2, scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
+              aria-label="Download My CV (Fathima_Nifra_CV.pdf)"
             >
-              <Download size={18} />
-              <span>Download CV</span>
-            </a>
+              <FileDown size={18} className="hero-cv-icon" aria-hidden="true" />
+              <span>Download My CV</span>
+            </motion.a>
+
+            <button
+              type="button"
+              className="btn-secondary"
+              onClick={() => onNavigate('contact')}
+            >
+              <Mail size={17} aria-hidden="true" />
+              <span>Contact Me</span>
+            </button>
 
             <button
               type="button"
@@ -184,7 +223,7 @@ export function Hero({ onNavigate }) {
               onClick={() => onNavigate('projects')}
             >
               <span>Explore Projects</span>
-              <ArrowRight size={17} />
+              <ArrowRight size={17} aria-hidden="true" />
             </button>
           </motion.div>
 
@@ -196,6 +235,18 @@ export function Hero({ onNavigate }) {
           >
             <span className="hero-social-label">Connect:</span>
             <SocialLinks variant="pills" size={18} />
+            <motion.button
+              type="button"
+              className="hero-hire-btn"
+              onClick={() => onNavigate('contact')}
+              whileHover={{ y: -2, scale: 1.03 }}
+              whileTap={{ scale: 0.97 }}
+              transition={{ type: 'spring', stiffness: 420, damping: 24 }}
+              aria-label="Hire Me — scroll to Contact section"
+            >
+              <span>Hire Me</span>
+              <ArrowUpRight size={14} className="hero-hire-icon" aria-hidden="true" />
+            </motion.button>
           </motion.div>
         </motion.div>
 

@@ -11,6 +11,7 @@ const FOCUS_ICONS = {
 
 export function About() {
   const { about } = portfolioData;
+  const { universityDegree } = about;
 
   return (
     <section id="about" className="section section-alt">
@@ -23,18 +24,61 @@ export function About() {
         />
 
         <div className="about-grid">
-          <motion.div
-            className="glass-card about-story"
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.55 }}
-          >
-            <h3>{about.headline}</h3>
-            {about.paragraphs.map((paragraph, index) => (
-              <p key={index}>{paragraph}</p>
-            ))}
-          </motion.div>
+          <div className="about-left-column">
+            <motion.div
+              className="glass-card about-story"
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.55 }}
+            >
+              <h3>{about.headline}</h3>
+              {about.paragraphs.map((paragraph, index) => (
+                <p key={index}>{paragraph}</p>
+              ))}
+            </motion.div>
+
+            {universityDegree ? (
+              <motion.div
+                className="glass-card about-university-card"
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.55, delay: 0.08 }}
+              >
+                <div className="about-university-head">
+                  <div className="about-university-icon" aria-hidden="true">
+                    <GraduationCap size={20} />
+                  </div>
+                  <div>
+                    <h4 className="about-university-heading">{universityDegree.heading}</h4>
+                    <p className="about-degree-name">{universityDegree.degree}</p>
+                  </div>
+                </div>
+
+                <div className="about-universities-grid">
+                  {universityDegree.institutions.map((institution) => (
+                    <motion.div
+                      key={institution.id}
+                      className="university-item-card"
+                      whileHover={{ y: -3 }}
+                      transition={{ duration: 0.2 }}
+                    >
+                      <div className="university-logo-box">
+                        <img
+                          src={institution.logo}
+                          alt={institution.logoAlt}
+                          className="university-logo-img"
+                          loading="lazy"
+                        />
+                      </div>
+                      <span className="university-item-label">{institution.label}</span>
+                    </motion.div>
+                  ))}
+                </div>
+              </motion.div>
+            ) : null}
+          </div>
 
           <div className="about-pillars">
             {about.focusAreas.map((pillar, index) => {
