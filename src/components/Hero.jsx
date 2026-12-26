@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, ArrowUpRight, FileDown, Mail } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Check, Download, Mail } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
 import { SocialLinks } from './SocialLinks';
 
@@ -111,6 +111,27 @@ function renderHighlightedHeroTagline(text) {
 
 export function Hero({ onNavigate }) {
   const { profile } = portfolioData;
+  const [cvFeedback, setCvFeedback] = useState(false);
+  const cvFeedbackTimerRef = useRef(null);
+
+  useEffect(() => {
+    return () => {
+      if (cvFeedbackTimerRef.current) {
+        window.clearTimeout(cvFeedbackTimerRef.current);
+      }
+    };
+  }, []);
+
+  const handleCvDownloadClick = () => {
+    setCvFeedback(true);
+    if (cvFeedbackTimerRef.current) {
+      window.clearTimeout(cvFeedbackTimerRef.current);
+    }
+    cvFeedbackTimerRef.current = window.setTimeout(() => {
+      setCvFeedback(false);
+    }, 2200);
+  };
+
   const fullHeroName = profile.heroName || profile.name;
   const { text: typedName, isTyping: isNameTyping } = useTypewriter([fullHeroName], {
     typeSpeed: 88,
@@ -199,13 +220,18 @@ export function Hero({ onNavigate }) {
               href={profile.cvUrl}
               download={profile.cvFileName}
               type="application/pdf"
-              className="btn-primary hero-cv-btn"
+              onClick={handleCvDownloadClick}
+              className={`btn-primary hero-cv-btn ${cvFeedback ? 'is-downloaded' : ''}`}
               whileHover={{ y: -2, scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
-              aria-label="Download My CV (Fathima_Nifra_CV.pdf)"
+              aria-label={`Download CV (${profile.cvFileName})`}
             >
-              <FileDown size={18} className="hero-cv-icon" aria-hidden="true" />
-              <span>Download My CV</span>
+              {cvFeedback ? (
+                <Check size={18} className="hero-cv-icon-done" aria-hidden="true" />
+              ) : (
+                <Download size={18} className="hero-cv-icon" aria-hidden="true" />
+              )}
+              <span>Download CV</span>
             </motion.a>
 
             <button

@@ -19,6 +19,7 @@ import {
   ExternalLink,
   Eye,
   FileCheck2,
+  GitBranch,
   GraduationCap,
   Hash,
   Info,
@@ -34,6 +35,7 @@ import { SectionHeading } from './SectionHeading';
 const CERT_ICONS = {
   Bug,
   Cpu,
+  GitBranch,
   GraduationCap,
   ServerCog,
   ShieldCheck,
@@ -156,10 +158,12 @@ function CarouselCard({
   const hasOriginalCertificate =
     cert.certificateAvailable !== false && Boolean(cert.image || cert.pdfUrl);
   const canShowCertificateBtn = hasOriginalCertificate;
+  const openInNewTabDirectly = Boolean(cert.openImageInNewTab && cert.image);
+  const cardThemeClass = cert.cardTheme ? ` certificate-card-${cert.cardTheme}` : '';
 
   return (
     <motion.article
-      className={`glass-card certificate-card carousel-card ${
+      className={`glass-card certificate-card carousel-card${cardThemeClass} ${
         isCenter ? 'carousel-card-active' : 'carousel-card-side'
       }`}
       data-offset={offset}
@@ -328,16 +332,38 @@ function CarouselCard({
             ) : null}
 
             {canShowCertificateBtn ? (
-              <button
-                type="button"
-                className="certificate-view-btn"
-                onClick={(event) => openAfterDragCheck(event, 'certificate')}
-                tabIndex={isOffstage ? -1 : 0}
-                aria-label={`${actionLabel} for ${cert.title}`}
-              >
-                {isEvent ? <FileCheck2 size={15} /> : <Expand size={15} />}
-                <span>{actionLabel}</span>
-              </button>
+              openInNewTabDirectly ? (
+                <a
+                  href={cert.image}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="certificate-view-btn"
+                  onClick={(event) => {
+                    if (wasDraggedRef.current) {
+                      event.preventDefault();
+                      wasDraggedRef.current = false;
+                      return;
+                    }
+                    event.stopPropagation();
+                  }}
+                  tabIndex={isOffstage ? -1 : 0}
+                  aria-label={`${actionLabel} for ${cert.title}`}
+                >
+                  <ExternalLink size={15} />
+                  <span>{actionLabel}</span>
+                </a>
+              ) : (
+                <button
+                  type="button"
+                  className="certificate-view-btn"
+                  onClick={(event) => openAfterDragCheck(event, 'certificate')}
+                  tabIndex={isOffstage ? -1 : 0}
+                  aria-label={`${actionLabel} for ${cert.title}`}
+                >
+                  {isEvent ? <FileCheck2 size={15} /> : <Expand size={15} />}
+                  <span>{actionLabel}</span>
+                </button>
+              )
             ) : null}
           </div>
         ) : null}

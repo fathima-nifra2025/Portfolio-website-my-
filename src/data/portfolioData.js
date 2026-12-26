@@ -7,6 +7,7 @@ import cyberSecurityCertificate from '../assets/certificates/cyber-security-begi
 import softwareTestingCertificate from '../assets/certificates/introduction-to-software-testing.jpg';
 import chefDevopsCertificate from '../assets/certificates/getting-started-with-chef-in-devops.jpg';
 import diplomaInEnglishCertificate from '../assets/certificates/diploma-in-english.jpg';
+import gitGithubCertificate from '../assets/certificates/git-and-github-the-complete-start.jpg';
 
 /**
  * Central portfolio configuration for M.T.F NIFRA.
@@ -32,8 +33,8 @@ export const portfolioData = {
     availability: 'Open to Software Engineering Internships & Remote Roles',
     photo: profilePhoto,
     photoAlt: 'Portrait photograph of M.T.F NIFRA',
-    cvUrl: '/Fathima_Nifra_CV.pdf',
-    cvFileName: 'Fathima_Nifra_CV.pdf',
+    cvUrl: '/MTF_Nifra_CV.pdf',
+    cvFileName: 'MTF_Nifra_CV.pdf',
     email: 'mtfnifra@gmail.com',
     githubUrl: 'https://github.com/fathima-nifra2025',
     linkedinUrl: 'https://www.linkedin.com/in/fathima-nifra-6a92a8319/',
@@ -201,7 +202,7 @@ export const portfolioData = {
       ],
       image: '/images/projects/kc-store-pos.jpg',
       technologies: ['Java', 'MySQL'],
-      githubUrl: '',
+      githubUrl: 'https://github.com/fathima-nifra2025/KC-pos-systms',
       liveUrl: '',
       highlights: [
         'Structured billing and receipt generation for fast retail checkout.',
@@ -295,7 +296,7 @@ export const portfolioData = {
       ],
       image: '/images/projects/student-attendance.jpg',
       technologies: ['HTML', 'CSS', 'JavaScript', 'PHP', 'MySQL'],
-      githubUrl: '',
+      githubUrl: 'https://github.com/fathima-nifra2025',
       liveUrl: '',
       highlights: [
         'Quick session-based attendance marking with persistent MySQL storage.',
@@ -629,6 +630,29 @@ export const portfolioData = {
       actionLabel: 'View Certificate',
       description:
         'Successfully completed the 4-month Diploma in Spoken English Course at Vidura Faculty of English covering Speaking, Reading, Writing, and Constructive Knowledge of Grammar.',
+    },
+    {
+      id: 'git-and-github-the-complete-start-2026',
+      title: 'Git and GitHub: The Complete Start',
+      courseName: 'Git and GitHub: The Complete Start',
+      recipientName: 'Fathima Nifra',
+      issuer: 'LearnzConnect',
+      category: 'Version Control',
+      year: '2026',
+      date: '2026',
+      issueDate: 'December 26, 2026',
+      certificateCode: '348ec7da-4615-4483-8f4d-8ee53488785d',
+      status: 'Completed',
+      icon: 'GitBranch',
+      cardTheme: 'purple-pink',
+      openImageInNewTab: true,
+      image: gitGithubCertificate,
+      imageAlt:
+        'LearnzConnect Certificate of Completion awarded to Fathima Nifra for Git and GitHub: The Complete Start issued on Dec 26, 2026 (Certificate ID: 348ec7da-4615-4483-8f4d-8ee53488785d)',
+      imageFit: 'document',
+      actionLabel: 'View Certificate',
+      description:
+        'Successfully completed the Git and GitHub: The Complete Start online learning program by LearnzConnect.',
     },
   ],
 

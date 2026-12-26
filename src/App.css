@@ -475,16 +475,31 @@
 .hero-cv-btn {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(135deg, #5b2333 0%, #86374e 52%, #c08091 100%);
-  border: 1px solid rgba(232, 180, 192, 0.44);
-  box-shadow: 0 12px 30px -8px rgba(192, 128, 145, 0.42);
+  min-height: 46px;
+  background: linear-gradient(135deg, #0c1222 0%, #1c1936 52%, rgba(255, 107, 157, 0.34) 100%);
+  border: 1px solid rgba(255, 107, 157, 0.65);
+  color: #ffffff;
+  box-shadow: 0 12px 30px -8px rgba(255, 107, 157, 0.34), inset 0 1px 0 rgba(255, 107, 157, 0.18);
+}
+
+.hero-cv-btn:hover,
+.hero-cv-btn:focus-visible {
+  background: linear-gradient(135deg, #10182d 0%, #2a1833 48%, #ff6b9d 100%);
+  border-color: #ff6b9d;
+  box-shadow: 0 16px 34px -8px rgba(255, 107, 157, 0.52);
+  outline: none;
+}
+
+.hero-cv-btn:focus-visible {
+  outline: 2px solid #ff6b9d;
+  outline-offset: 3px;
 }
 
 .hero-cv-btn::before {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(110deg, transparent 22%, rgba(255, 255, 255, 0.18) 50%, transparent 78%);
+  background: linear-gradient(110deg, transparent 22%, rgba(255, 255, 255, 0.22) 50%, transparent 78%);
   transform: translateX(-115%);
   transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -494,11 +509,17 @@
 }
 
 .hero-cv-icon {
-  transition: transform var(--transition-fast);
+  color: #ff6b9d;
+  transition: transform var(--transition-fast), color var(--transition-fast);
   animation: cvIconNudge 2.8s ease-in-out infinite;
 }
 
+.hero-cv-icon-done {
+  color: #ffffff;
+}
+
 .hero-cv-btn:hover .hero-cv-icon {
+  color: #ffffff;
   animation: none;
   transform: translateY(2px);
 }
@@ -1719,6 +1740,7 @@
   display: inline-flex;
   align-items: center;
   gap: 4px;
+  max-width: 100%;
   padding: 2px 8px;
   border-radius: var(--radius-full);
   background: rgba(91, 35, 51, 0.45);
@@ -1727,6 +1749,8 @@
   font-family: var(--font-mono);
   font-size: 0.75rem;
   font-weight: 600;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .certificate-card-footer {
@@ -1787,6 +1811,93 @@
   border-color: var(--accent-rose);
   box-shadow: 0 10px 24px -6px rgba(91, 35, 51, 0.65);
   outline: none;
+}
+
+.certificate-card-purple-pink {
+  background: linear-gradient(
+    152deg,
+    rgba(39, 16, 61, 0.94) 0%,
+    rgba(24, 15, 36, 0.96) 52%,
+    rgba(82, 22, 65, 0.92) 100%
+  );
+  border-color: rgba(196, 118, 255, 0.38);
+}
+
+.certificate-card-purple-pink.carousel-card-active,
+.certificate-card-purple-pink:hover,
+.certificate-card-purple-pink:focus-visible {
+  background: linear-gradient(
+    152deg,
+    rgba(49, 20, 76, 0.96) 0%,
+    rgba(29, 17, 44, 0.98) 50%,
+    rgba(99, 26, 78, 0.94) 100%
+  );
+  border-color: rgba(244, 114, 182, 0.66);
+  box-shadow:
+    0 24px 54px -14px rgba(147, 51, 234, 0.38),
+    0 0 32px -10px rgba(236, 72, 153, 0.34);
+}
+
+.certificate-card-purple-pink .certificate-media-document {
+  background: radial-gradient(
+    circle at 50% 45%,
+    rgba(139, 92, 246, 0.22),
+    rgba(236, 72, 153, 0.14) 52%,
+    #0e0a16 100%
+  );
+  border-bottom-color: rgba(216, 180, 254, 0.2);
+}
+
+.certificate-card-purple-pink .certificate-preview-pill {
+  background: linear-gradient(135deg, rgba(124, 58, 237, 0.92), rgba(219, 39, 119, 0.92));
+  border-color: rgba(245, 208, 254, 0.48);
+}
+
+.certificate-card-purple-pink .certificate-category-badge {
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.28), rgba(236, 72, 153, 0.26));
+  border-color: rgba(232, 121, 249, 0.46);
+  color: #f5d0fe;
+}
+
+.certificate-card-purple-pink .certificate-status-badge {
+  background: linear-gradient(135deg, rgba(124, 58, 237, 0.44), rgba(236, 72, 153, 0.42));
+  border-color: rgba(244, 114, 182, 0.56);
+  color: #fdf2f8;
+}
+
+.certificate-card-purple-pink .certificate-issuer {
+  color: #f472b6;
+}
+
+.certificate-card-purple-pink .certificate-details-grid {
+  background: linear-gradient(
+    135deg,
+    rgba(28, 16, 45, 0.84) 0%,
+    rgba(50, 18, 46, 0.78) 100%
+  );
+  border-color: rgba(216, 180, 254, 0.22);
+}
+
+.certificate-card-purple-pink .certificate-code-chip {
+  background: linear-gradient(135deg, rgba(124, 58, 237, 0.36), rgba(236, 72, 153, 0.34));
+  border-color: rgba(244, 114, 182, 0.48);
+  color: #fbcfe8;
+}
+
+.certificate-card-purple-pink .certificate-card-footer {
+  border-top-color: rgba(216, 180, 254, 0.16);
+}
+
+.certificate-card-purple-pink .certificate-view-btn {
+  background: linear-gradient(135deg, #7c3aed 0%, #c026d3 52%, #ec4899 100%);
+  border: 1px solid rgba(251, 207, 232, 0.45);
+  box-shadow: 0 10px 26px -8px rgba(192, 38, 211, 0.52);
+}
+
+.certificate-card-purple-pink .certificate-view-btn:hover,
+.certificate-card-purple-pink .certificate-view-btn:focus-visible {
+  border-color: #f9a8d4;
+  box-shadow: 0 14px 30px -6px rgba(236, 72, 153, 0.62);
 }
 
 .certificate-unavailable-box {
